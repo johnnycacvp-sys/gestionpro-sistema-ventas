@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>GestiónPro | Ventas e Inventario</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+  <aside class="sidebar">
+    <div class="brand"><span class="brand-icon">▦</span><div><strong>GestiónPro</strong><small>VENTAS E INVENTARIO</small></div></div>
+    <nav>
+      <button class="nav-link active" data-page="dashboard">▥ <span>Panel principal</span></button>
+      <button class="nav-link" data-page="products">▤ <span>Productos</span></button>
+      <button class="nav-link" data-page="sales">🛒 <span>Registrar venta</span></button>
+      <button class="nav-link" data-page="history">▧ <span>Historial de ventas</span></button>
+      <button class="nav-link" data-page="customers">♙ <span>Clientes</span></button>
+    </nav>
+    <div class="sidebar-footer">Sistema académico<br>Diseño Web · Semana 15</div>
+  </aside>
+
+  <main class="main">
+    <header class="topbar">
+      <div><p class="eyebrow">SISTEMA DE ADMINISTRACIÓN</p><h1 id="page-title">Panel principal</h1></div>
+      <div class="user-chip"><span class="avatar">A</span><div><strong>Administrador</strong><small>Usuario del sistema</small></div></div>
+    </header>
+
+    <section id="dashboard" class="page active">
+      <div class="welcome"><div><p class="eyebrow light">RESUMEN GENERAL</p><h2>¡Bienvenido a GestiónPro!</h2><p>Administra tus productos, clientes y ventas desde un solo lugar.</p></div><div class="welcome-mark">▦</div></div>
+      <div class="stats">
+        <article class="stat-card"><span class="stat-icon purple">▤</span><p>Total de productos</p><strong id="stat-products">0</strong><small>Productos registrados</small></article>
+        <article class="stat-card"><span class="stat-icon green">▥</span><p>Unidades en stock</p><strong id="stat-stock">0</strong><small>Existencias disponibles</small></article>
+        <article class="stat-card"><span class="stat-icon orange">S/</span><p>Ventas acumuladas</p><strong id="stat-sales">S/ 0.00</strong><small>Ingresos registrados</small></article>
+        <article class="stat-card"><span class="stat-icon blue">♙</span><p>Total de clientes</p><strong id="stat-customers">0</strong><small>Clientes registrados</small></article>
+      </div>
+      <div class="content-card"><div class="section-heading"><div><h3>Productos con bajo stock</h3><p>Productos con 5 unidades o menos</p></div><button class="btn btn-secondary" data-go="products">Ver productos</button></div>
+        <div class="table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Stock</th><th>Estado</th></tr></thead><tbody id="low-stock-table"></tbody></table></div>
+      </div>
+    </section>
+
+    <section id="products" class="page">
+      <div class="section-heading"><div><h2>Gestión de productos</h2><p>Registra y administra los productos de tu inventario.</p></div><button class="btn btn-primary" id="new-product-btn">＋ Nuevo producto</button></div>
+      <div class="toolbar"><input id="product-search" type="search" placeholder="Buscar producto..."><span id="product-count" class="muted"></span></div>
+      <div class="content-card table-wrap"><table><thead><tr><th>Producto</th><th>Categoría</th><th>Precio</th><th>Stock</th><th>Acciones</th></tr></thead><tbody id="products-table"></tbody></table></div>
+    </section>
+
+    <section id="sales" class="page">
+      <div class="section-heading"><div><h2>Registrar una venta</h2><p>Selecciona un producto y registra la operación.</p></div></div>
+      <div class="form-card">
+        <form id="sale-form">
+          <div class="form-grid">
+            <label>Cliente<select id="sale-customer" required></select></label>
+            <label>Producto<select id="sale-product" required></select></label>
+            <label>Cantidad<input id="sale-quantity" type="number" min="1" value="1" required></label>
+            <label>Precio unitario<input id="sale-price" type="text" readonly placeholder="S/ 0.00"></label>
+          </div>
+          <div class="sale-total"><span>Total de la venta</span><strong id="sale-total">S/ 0.00</strong></div>
+          <button class="btn btn-primary" type="submit">Confirmar venta</button>
+        </form>
+      </div>
+    </section>
+
+    <section id="history" class="page">
+      <div class="section-heading"><div><h2>Historial de ventas</h2><p>Consulta las ventas registradas en el sistema.</p></div></div>
+      <div class="content-card table-wrap"><table><thead><tr><th>N.º</th><th>Fecha</th><th>Cliente</th><th>Producto</th><th>Cantidad</th><th>Total</th></tr></thead><tbody id="sales-table"></tbody></table></div>
+    </section>
+
+    <section id="customers" class="page">
+      <div class="section-heading"><div><h2>Gestión de clientes</h2><p>Registra los datos de tus clientes.</p></div><button class="btn btn-primary" id="new-customer-btn">＋ Nuevo cliente</button></div>
+      <div class="content-card table-wrap"><table><thead><tr><th>Nombre</th><th>Correo electrónico</th><th>Teléfono</th><th>Acciones</th></tr></thead><tbody id="customers-table"></tbody></table></div>
+    </section>
+  </main>
+
+  <dialog id="product-dialog">
+    <form id="product-form" class="dialog-form">
+      <div class="dialog-head"><div><h2 id="product-dialog-title">Nuevo producto</h2><p>Completa la información del producto.</p></div><button type="button" class="close-btn" data-close="product-dialog">×</button></div>
+      <input type="hidden" id="product-id">
+      <label>Nombre del producto<input id="product-name" required maxlength="60" placeholder="Ej. Teclado inalámbrico"></label>
+      <div class="form-grid">
+        <label>Categoría<input id="product-category" required placeholder="Ej. Accesorios"></label>
+        <label>Precio (S/)<input id="product-price" type="number" min="0.01" step="0.01" required></label>
+        <label>Stock inicial<input id="product-stock" type="number" min="0" step="1" required></label>
+      </div>
+      <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close="product-dialog">Cancelar</button><button class="btn btn-primary" type="submit">Guardar producto</button></div>
+    </form>
+  </dialog>
+
+  <dialog id="customer-dialog">
+    <form id="customer-form" class="dialog-form">
+      <div class="dialog-head"><div><h2>Nuevo cliente</h2><p>Ingresa los datos del cliente.</p></div><button type="button" class="close-btn" data-close="customer-dialog">×</button></div>
+      <label>Nombre completo<input id="customer-name" required maxlength="80"></label>
+      <label>Correo electrónico<input id="customer-email" type="email" required></label>
+      <label>Teléfono<input id="customer-phone" type="tel" required></label>
+      <div class="dialog-actions"><button type="button" class="btn btn-secondary" data-close="customer-dialog">Cancelar</button><button class="btn btn-primary" type="submit">Guardar cliente</button></div>
+    </form>
+  </dialog>
+  <div id="toast" class="toast" role="status"></div>
+  <script src="app.js"></script>
+</body>
+</html>
